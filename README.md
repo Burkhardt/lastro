@@ -62,3 +62,16 @@ Skip the operation when its test role is absent. Never substitute a live drive.
 ---
 
 [RAIkeep](https://github.com/Burkhardt/RAIkeep) · [Cava](https://github.com/Burkhardt/cava-json) · [Bitola](https://github.com/Burkhardt/bitola) · [Report an issue](https://github.com/Burkhardt/lastro/issues) · [Apache 2.0](https://github.com/Burkhardt/lastro/blob/main/LICENSE)
+
+## Shared terminal output
+
+Cava and Bitola both use the same renderer. It measures labels before
+applying color and keeps redirected output plain.
+
+```ts
+import { CliHelpStyle } from "@raikeep/lastro";
+
+const style = new CliHelpStyle();
+console.log(style.heading("example", "1.0.0"));
+console.log(style.rows([["-h, --help", "\uf059", "print command usage"]]).join("\n"));
+```

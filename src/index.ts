@@ -283,3 +283,4 @@ export class ImageTreeFile extends ImageFile implements IPathConvention {
 		return new ImageTreeFile(tree, composeName(tree.storageItemId, imageNumber, rendering, ext));
 	}
 }
+export * from "./cli.js";
