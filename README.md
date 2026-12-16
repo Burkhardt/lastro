@@ -1,0 +1,64 @@
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Burkhardt/lastro/main/assets/lastro-badge-dark.svg">
+  <img alt="lastro" width="128" src="https://raw.githubusercontent.com/Burkhardt/lastro/main/assets/lastro-badge-red.svg">
+</picture>
+</p>
+
+# Lastro · `@raikeep/lastro`
+
+[![npm](https://img.shields.io/npm/v/@raikeep/lastro)](https://www.npmjs.com/package/@raikeep/lastro) [![license](https://img.shields.io/npm/l/@raikeep/lastro)](https://github.com/Burkhardt/lastro/blob/main/LICENSE)
+
+Parse media filenames, derive ItemTree paths and resolve RAIkeep cloud roles in TypeScript.
+
+## Install
+
+The public preview is available with `npm install @raikeep/lastro@bootstrap`.
+Use Node.js 22.14 or newer. Once the coordinated release is available, install it with
+
+```sh
+npm install @raikeep/lastro@4.9.0
+```
+
+Deno can import `npm:@raikeep/lastro@4.9.0`. For the preview use
+`npm:@raikeep/lastro@0.0.0-bootstrap.0`.
+
+## One filename, two storage choices
+
+A file called `Show_201.mp4` can mean image 201 of item `Show`. An existing
+collection may instead use the entire stem as its storage ID. Keep the
+confirmed storage ID separate from the fields parsed out of a filename.
+
+```ts
+import { auditIdentity, composeName, deriveTree, parseFile } from "@raikeep/lastro";
+
+const fields = parseFile("Show_201.mp4");
+console.log(fields.itemId, fields.imageNumber);        // Show 201
+console.log(auditIdentity("Show_201.mp4").ambiguous);  // true
+console.log(deriveTree("Show_201").relativeDir);       // Show_201/Show_201
+console.log(deriveTree("Westvi2602").relativeDir);     // Westvi26/Westvi2602
+console.log(composeName("PointL26", -1, "album", "json")); // PointL26_album.json
+```
+
+These operations run in memory. If the audit reports ambiguity, confirm the
+storage ID before moving files. Lastro normalizes text to NFC and counts
+grapheme clusters when deriving the eight- and ten-character prefixes.
+
+## Choose a path or file type
+
+| Task | API |
+| --- | --- |
+| Compose a path from validated segments | `RaiPath`, `RaiRelPath` |
+| Locate a media file under a known ID | `ItemTreePath`, `ImageTreeFile` |
+| Place a text sidecar beside media | `ItemTreeTextFile` |
+| Create a file without overwriting an existing one | `RaiFile.writeNewDurable()` |
+
+## Cloud roles
+
+Use `Os.LiveDataCloud` for data and `Os.LiveMediaCloud` for media.
+Tests must explicitly resolve `Os.TestDataCloud` or `Os.TestMediaCloud`.
+Skip the operation when its test role is absent. Never substitute a live drive.
+
+---
+
+[RAIkeep](https://github.com/Burkhardt/RAIkeep) · [Cava](https://github.com/Burkhardt/cava-json) · [Bitola](https://github.com/Burkhardt/bitola) · [Report an issue](https://github.com/Burkhardt/lastro/issues) · [Apache 2.0](https://github.com/Burkhardt/lastro/blob/main/LICENSE)

@@ -1,0 +1,40 @@
+{
+  "name": "@raikeep/lastro",
+  "version": "4.9.0",
+  "description": "RAIkeep paths, cloud roles and Unicode ItemTree media naming",
+  "keywords": [
+    "raikeep",
+    "deno",
+    "typescript",
+    "lastro"
+  ],
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/Burkhardt/lastro#readme",
+  "bugs": "https://github.com/Burkhardt/lastro/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Burkhardt/lastro.git"
+  },
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "json5": "2.2.3"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.30",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Lastro (Shipbuilding Ballast Keel & Foundation) — Cascais Red Badge -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#D22B2B"/>
+  <!-- Waterline datum -->
+  <line x1="9" y1="28.5" x2="55" y2="28.5" stroke="#FDE68A" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
+  <!-- Wineglass sailboat hull + deep ballast keel bulb -->
+  <path d="M 14,21 L 50,21 C 49,30 40,33 35.5,36 L 35,41.5 C 38.5,42.5 40.5,44.5 40.5,47 C 40.5,50 37,52 32,52 C 27,52 23.5,50 23.5,47 C 23.5,44.5 25.5,42.5 29,41.5 L 28.5,36 C 24,33 15,30 14,21 Z" fill="#FDE68A" opacity="0.16"/>
+  <path d="M 14,21 L 50,21 C 49,30 40,33 35.5,36 L 35,41.5 C 38.5,42.5 40.5,44.5 40.5,47 C 40.5,50 37,52 32,52 C 27,52 23.5,50 23.5,47 C 23.5,44.5 25.5,42.5 29,41.5 L 28.5,36 C 24,33 15,30 14,21 Z" fill="none" stroke="#FDE68A" stroke-width="2.7" stroke-linejoin="round"/>
+  <!-- Upright mast / plumb centerline -->
+  <line x1="32" y1="16.5" x2="32" y2="42" stroke="#FDE68A" stroke-width="2.0" stroke-linecap="round" opacity="0.88"/>
+  <!-- Heraldic Green Hearth anchoring the ballast bulb -->
+  <circle cx="32" cy="46.8" r="4.0" fill="#1E5631" stroke="#FDE68A" stroke-width="1.3"/>
+  <circle cx="32" cy="46.8" r="1.4" fill="#FDE68A"/>
+  <!-- Azure Zenith Pearl -->
+  <circle cx="32" cy="10.5" r="3.2" fill="#1D4ED8" stroke="#FDE68A" stroke-width="1.2"/>
+</svg>
