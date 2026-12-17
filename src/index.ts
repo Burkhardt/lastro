@@ -155,6 +155,17 @@ export class TextFile extends RaiFile {
 	readAllText() {
 		return fs.readFileSync(this.fullName, "utf8");
 	}
+	/** Preserve the identity of a replicated file. Serialize before opening it. */
+	writeInPlace(text: string) {
+		const bytes = Buffer.from(text, "utf8");
+		const fd = fs.openSync(this.fullName, "w", 0o600);
+		try {
+			fs.writeFileSync(fd, bytes);
+			fs.fsyncSync(fd);
+		} finally {
+			fs.closeSync(fd);
+		}
+	}
 	writeAllText(text: string) {
 		// Publish a complete snapshot even when serialization or flushing fails midway.
 		const temp = path.join(this.directory.fullPath, ".raikeep-" + randomUUID() + ".tmp");
