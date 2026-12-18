@@ -44,6 +44,30 @@ These operations run in memory. If the audit reports ambiguity, confirm the
 storage ID before moving files. Lastro normalizes text to NFC and counts
 grapheme clusters when deriving the eight- and ten-character prefixes.
 
+## Known storage IDs and track numbers
+
+With a confirmed home, pass the rendering separately. This keeps underscores
+and numeric suffixes inside the storage ID. The helpers below perform no I/O.
+
+```ts
+import {
+  compactShowToAlbum8, extractTrailingVnr, formatVnr, resolveNextVnr,
+  ImageTreeFile, ItemTreePath, RaiPath,
+} from "@raikeep/lastro";
+
+const home = new ItemTreePath(new RaiPath("/media"), "RBVista26_201");
+const concert = ImageTreeFile.rendition(home, "Concert", "mp4");
+console.log(concert.itemId, concert.nameExt); // RBVista26_201 Concert
+console.log(compactShowToAlbum8("RBVista26")); // RBVist26
+console.log(formatVnr(7), extractTrailingVnr("RBVist2607")); // 07 07
+console.log(resolveNextVnr(["01", "03"], 3)); // 02
+```
+
+Scan the album directory in the caller. Pass the used two-digit suffixes to
+`resolveNextVnr`. It chooses a free preference or the lowest available slot
+from 01 through 99 and throws `RangeError` on exhaustion. A result describes
+the supplied snapshot and does not reserve a slot.
+
 ## Choose a path or file type
 
 | Task | API |

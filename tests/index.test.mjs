@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { auditIdentity, composeName, deriveTree, Os, parseFile, RaiFile, RaiPath } from "../dist/index.js";
+import { ImageTreeFile, ItemTreePath, auditIdentity, composeName, deriveTree, Os, parseFile, RaiFile, RaiPath } from "../dist/index.js";
 const cases = JSON.parse(readFileSync(new URL("./golden.json", import.meta.url)));
 test("native ItemTree fixtures", () => {
 	for (const [id, top, sub] of cases.trees) assert.equal(deriveTree(id).relativeDir, top + "/" + sub);
@@ -50,4 +50,32 @@ test("failed replacement preserves the previous snapshot and removes staging fil
 	} finally {
 		rmSync(tmp, { recursive: true, force: true });
 	}
+});
+
+test("CR103 keeps the chosen storage identity separate from filename parsing", () => {
+	const root = new RaiPath(tmpdir());
+	for (const [id, rendering, ext, relative] of cases.renditions) {
+		const home = new ItemTreePath(root, id);
+		for (const file of [ImageTreeFile.rendition(home, rendering, ext),
+			new ImageTreeFile(home, composeName(id, -1, rendering, ext))]) {
+			assert.equal(file.itemId, id);
+			assert.equal(file.storageItemId, id);
+			assert.equal(file.nameExt, rendering);
+			assert.equal(file.imageNumber, -1);
+			assert.equal(file.fullName, join(root.fullPath, relative));
+		}
+	}
+});
+
+test("opaque IDs and numeric renderings do not become image numbers", () => {
+	const tree = new ItemTreePath(new RaiPath(tmpdir()), "Show_201");
+	for (const number of [-1, 7]) {
+		const file = ImageTreeFile.rendition(tree, "123_Poster", "jpg", number);
+		assert.equal(file.itemId, "Show_201");
+		assert.equal(file.imageNumber, number);
+		assert.equal(file.nameExt, "123_Poster");
+		assert.equal(file.filename, number < 0 ? "Show_201_123_Poster.jpg" : "Show_201_007_123_Poster.jpg");
+	}
+	assert.equal(new ImageTreeFile(tree, "Show_201_007_Poster.jpg").imageNumber, 7);
+	assert.equal(parseFile("Show_201_Concert.mp4").itemId, "Show");
 });

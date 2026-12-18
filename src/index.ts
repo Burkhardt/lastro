@@ -243,11 +243,19 @@ export function composeName(itemId: string, imageNumber = -1, nameExt = "", ext 
 		(nameExt ? "_" + segment(nameExt) : "") + (ext ? "." + extension(ext) : "");
 }
 export function parseFile(file: string, convention: Naming = "Structured"): INamingConvention {
+	return parseName(file, convention);
+}
+
+function parseName(file: string, convention: Naming, storageId?: string): INamingConvention {
 	const basename = segment(file);
 	const dot = basename.lastIndexOf(".");
 	const ext = dot > 0 ? extension(basename.slice(dot + 1)) : "";
 	const stem = dot > 0 ? basename.slice(0, dot) : basename;
-	const [id, ...fields] = stem.split(",")[0].split("_");
+	const prefix = stem.split(",")[0];
+	const id = storageId && (prefix === storageId || prefix.startsWith(storageId + "_"))
+		? storageId
+		: prefix.split("_", 1)[0];
+	const fields = prefix.slice(id.length).split("_").slice(1);
 	let imageNumber = -1;
 	if (convention === "Legacy" && fields.length >= 2 && /^[a-f\d]{6}$/i.test(fields[0])) fields.shift();
 	if (convention !== "ItemTemplate" && /^\d+$/.test(fields[0]) && Number(fields[0]) <= 2147483647) {
@@ -268,9 +276,9 @@ export class ImageFile extends RaiFile implements INamingConvention {
 	readonly imageNumber: number;
 	readonly nameExt: string;
 	readonly ext: string;
-	constructor(dir: RaiPath, file: string, readonly convention: Naming = "Structured") {
+	constructor(dir: RaiPath, file: string, readonly convention: Naming = "Structured",
+		fields: INamingConvention = parseFile(file, convention)) {
 		super(dir, file);
-		const fields = parseFile(file, convention);
 		this.itemId = fields.itemId;
 		this.imageNumber = fields.imageNumber;
 		this.nameExt = fields.nameExt;
@@ -278,8 +286,15 @@ export class ImageFile extends RaiFile implements INamingConvention {
 	}
 }
 export class ImageTreeFile extends ImageFile implements IPathConvention {
-	constructor(readonly tree: ItemTreePath, file: string, convention: Naming = "Structured") {
-		super(tree, file, convention);
+	constructor(readonly tree: ItemTreePath, file: string | { rendering: string; ext: string; imageNumber: number },
+		convention: Naming = "Structured") {
+		const itemId = tree.storageItemId;
+		const filename = typeof file === "string" ? file
+			: composeName(itemId, file.imageNumber, file.rendering, file.ext);
+		const fields = typeof file === "string"
+			? { ...parseName(file, convention, itemId), itemId }
+			: { itemId, imageNumber: file.imageNumber, nameExt: file.rendering.normalize("NFC"), ext: file.ext, convention };
+		super(tree, filename, convention, fields);
 	}
 	get storageItemId() {
 		return this.tree.storageItemId;
@@ -291,7 +306,8 @@ export class ImageTreeFile extends ImageFile implements IPathConvention {
 		return this.tree.subdir;
 	}
 	static rendition(tree: ItemTreePath, rendering: string, ext: string, imageNumber = -1) {
-		return new ImageTreeFile(tree, composeName(tree.storageItemId, imageNumber, rendering, ext));
+		return new ImageTreeFile(tree, { rendering, ext, imageNumber });
 	}
 }
 export * from "./cli.js";
+export * from "./album.js";

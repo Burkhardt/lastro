@@ -1,5 +1,10 @@
 {
  "trees":[["Show_201","Show_201","Show_201"],["Show","Show","Show"],["Westvi2602","Westvi26","Westvi2602"],["PointL26","PointL26","PointL26"],["1234567éBCX","1234567é","1234567éBC"],["1234567éBCX","1234567é","1234567éBC"],["1234567👩‍💻12z","1234567👩‍💻","1234567👩‍💻12"],["a.b26","a.b26","a.b26"]],
  "files":[["Show_201.mp4","Show",201,"","mp4"],["PointL26_album.json","PointL26",-1,"album","json"],["Westvi2602_Short.mp4","Westvi2602",-1,"Short","mp4"],["Westvi2602_Poster.jpg","Westvi2602",-1,"Poster","jpg"],["PointL2601_007_s5.m4s","PointL2601",7,"s5","m4s"],["Westvi2602.mpd","Westvi2602",-1,"","mpd"],["a.b26.m3u8","a.b26",-1,"","m3u8"]],
+ "renditions":[
+  ["RBVista26_201","Concert","mp4","RBVista2/RBVista26_/RBVista26_201_Concert.mp4"],
+  ["Westvi2602","Concert","mp4","Westvi26/Westvi2602/Westvi2602_Concert.mp4"],
+  ["Westview26_201","Concert","mp4","Westview/Westview26/Westview26_201_Concert.mp4"]
+ ],
  "invalid":["../bad","a/b","a\\b","..","","a/../b"]
 }
