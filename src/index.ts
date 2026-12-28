@@ -4,6 +4,15 @@ import * as path from "node:path";
 import { homedir, tmpdir } from "node:os";
 import JSON5 from "json5";
 
+declare const itemIdBrand: unique symbol;
+export type ItemId = string & { readonly [itemIdBrand]: true };
+
+/** Preserve identity bytes, including historical IDs. Path validation is separate. */
+export function itemId(text: string): ItemId {
+	if (typeof text !== "string" || !text.trim()) throw new TypeError("Expected a non-blank ItemId");
+	return text as ItemId;
+}
+
 export function segment(value: string): string {
 	if (
 		typeof value !== "string" || !value.trim() || value === "." || value.includes("..") ||
@@ -191,14 +200,14 @@ export interface IPathConvention {
 	readonly subdir: string;
 }
 export function deriveTree(value: string) {
-	const storageItemId = segment(value);
+	const storageItemId = itemId(segment(value));
 	const parts = Array.from(graphemes.segment(storageItemId), (g) => g.segment);
 	const prefix = (n: number) => parts.slice(0, n).join("").replace(/^con$/i, "C0N");
 	const topdir = prefix(8), subdir = prefix(10);
 	return { storageItemId, topdir, subdir, relativeDir: topdir + "/" + subdir };
 }
 export class ItemTreePath extends RaiPath implements IPathConvention {
-	readonly storageItemId: string;
+	readonly storageItemId: ItemId;
 	readonly topdir: string;
 	readonly subdir: string;
 	constructor(readonly root: RaiPath, id: string) {
@@ -242,11 +251,11 @@ export function composeName(itemId: string, imageNumber = -1, nameExt = "", ext 
 	return segment(itemId) + (imageNumber < 0 ? "" : "_" + String(imageNumber).padStart(3, "0")) +
 		(nameExt ? "_" + segment(nameExt) : "") + (ext ? "." + extension(ext) : "");
 }
-export function parseFile(file: string, convention: Naming = "Structured"): INamingConvention {
+export function parseFile(file: string, convention: Naming = "Structured"): INamingConvention & { itemId: ItemId } {
 	return parseName(file, convention);
 }
 
-function parseName(file: string, convention: Naming, storageId?: string): INamingConvention {
+function parseName(file: string, convention: Naming, storageId?: string): INamingConvention & { itemId: ItemId } {
 	const basename = segment(file);
 	const dot = basename.lastIndexOf(".");
 	const ext = dot > 0 ? extension(basename.slice(dot + 1)) : "";
@@ -261,7 +270,7 @@ function parseName(file: string, convention: Naming, storageId?: string): INamin
 	if (convention !== "ItemTemplate" && /^\d+$/.test(fields[0]) && Number(fields[0]) <= 2147483647) {
 		imageNumber = Number(fields.shift());
 	}
-	return { itemId: segment(id), imageNumber, nameExt: fields.join("_"), ext, convention };
+	return { itemId: itemId(segment(id)), imageNumber, nameExt: fields.join("_"), ext, convention };
 }
 export function auditIdentity(file: string, storageItemId?: string) {
 	const fields = parseFile(file);
@@ -272,14 +281,14 @@ export function auditIdentity(file: string, storageItemId?: string) {
 	return { fields, ambiguous: ids.length > 1, candidates: ids.map(deriveTree) };
 }
 export class ImageFile extends RaiFile implements INamingConvention {
-	readonly itemId: string;
+	readonly itemId: ItemId;
 	readonly imageNumber: number;
 	readonly nameExt: string;
 	readonly ext: string;
 	constructor(dir: RaiPath, file: string, readonly convention: Naming = "Structured",
 		fields: INamingConvention = parseFile(file, convention)) {
 		super(dir, file);
-		this.itemId = fields.itemId;
+		this.itemId = itemId(fields.itemId);
 		this.imageNumber = fields.imageNumber;
 		this.nameExt = fields.nameExt;
 		this.ext = fields.ext;

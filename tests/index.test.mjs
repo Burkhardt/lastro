@@ -79,3 +79,11 @@ test("opaque IDs and numeric renderings do not become image numbers", () => {
 	assert.equal(new ImageTreeFile(tree, "Show_201_007_Poster.jpg").imageNumber, 7);
 	assert.equal(parseFile("Show_201_Concert.mp4").itemId, "Show");
 });
+
+test("ItemId preserves opaque text and tree-specific normalization stays local", async () => {
+	const {itemId} = await import("../dist/index.js");
+	for (const bad of ["", "  ", null, 7]) assert.throws(() => itemId(bad), TypeError);
+	assert.equal(itemId("Cafe\u0301"), "Cafe\u0301");
+	assert.equal(deriveTree("Cafe\u0301").storageItemId, "Café");
+	assert.equal(parseFile("RBVist2601_Poster.jpg").itemId, "RBVist2601");
+});

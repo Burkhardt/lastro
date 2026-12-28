@@ -99,3 +99,11 @@ const style = new CliHelpStyle();
 console.log(style.heading("example", "1.0.0"));
 console.log(style.rows([["-h, --help", "\uf059", "print command usage"]]).join("\n"));
 ```
+
+### Item identity
+
+`itemId(text)` checks for nonblank text and returns an opaque `ItemId`
+assignable to string. It preserves the supplied identity. Path operations
+separately validate and normalize their segments. Existing constructors
+still accept strings. Use `deriveTree(text).storageItemId` for storage
+identity and `parseFile(name).itemId` for the parsed identity.
