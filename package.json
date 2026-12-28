@@ -23,7 +23,8 @@
     "dist"
   ],
   "exports": {
-    ".": "./dist/index.js"
+    ".": "./dist/index.js",
+    "./naming": "./dist/naming.js"
   },
   "types": "./dist/index.d.ts",
   "scripts": {

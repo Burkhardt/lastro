@@ -23,6 +23,25 @@ npm install @raikeep/lastro@5.1.3
 Deno can import `npm:@raikeep/lastro@5.1.3`. For the preview use
 `npm:@raikeep/lastro@0.0.0-bootstrap.0`.
 
+## Browser naming
+
+Import the naming helpers directly in client components. This entry uses
+standard JavaScript and Intl.Segmenter. It requires no Node polyfills.
+
+```ts
+import { composeName, deriveTree, itemId } from "@raikeep/lastro/naming";
+
+const id = itemId("RBVista26_201");
+const folder = deriveTree(id).relativeDir;
+const file = composeName(id, -1, "Short", "mp4");
+// RBVista2/RBVista26_/RBVista26_201_Short.mp4
+const relativePath = [folder, file].join("/");
+```
+
+Use the storage ID for placement. Use parseFile for a filename including
+its extension. The root entry continues to expose the same naming functions
+alongside filesystem, configuration and CLI features.
+
 ## One filename, two storage choices
 
 A file called `Show_201.mp4` can mean image 201 of item `Show`. An existing
