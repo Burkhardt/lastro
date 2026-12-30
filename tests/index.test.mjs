@@ -87,3 +87,15 @@ test("ItemId preserves opaque text and tree-specific normalization stays local",
 	assert.equal(deriveTree("Cafe\u0301").storageItemId, "Café");
 	assert.equal(parseFile("RBVist2601_Poster.jpg").itemId, "RBVist2601");
 });
+
+for (const [role, domain, tree, relative] of cases.cloudTrees) {
+	test("media tree layout for " + role, (t) => {
+		const provider = Os.Config[role];
+		if (!provider) return t.skip("No configured " + role);
+		const expected = join(Os.CloudRoot(provider).fullPath, relative);
+		assert.equal(Os.mediaTreeRoot(provider, tree, domain).fullPath, expected);
+		if (role.includes("Media")) assert.equal(Os.mediaTreeRoot(provider, tree).fullPath, expected);
+		else assert.throws(() => Os.mediaTreeRoot(provider, tree));
+		assert.throws(() => Os.mediaTreeRoot(provider, "../escape", domain));
+	});
+}

@@ -119,6 +119,21 @@ export class Os {
 		if (!name) throw new Error("Missing Cloud." + provider);
 		return new RaiPath(expand(this.Config.Cloud![name]));
 	}
+	/** Media roles are flat. Data and unassigned providers require a domain. */
+	static mediaTreeRoot(provider: string, tree: string, domain?: string): RaiPath {
+		const root = this.CloudRoot(provider);
+		const flat = [this.LiveMediaCloud, this.TestMediaCloud].some(
+			(role) => role?.toLowerCase() === provider.toLowerCase(),
+		);
+		function name(value?: string) {
+			if (!value || value.trim() !== value || /[*?"<>|]/.test(value)) {
+				throw new Error("Expected a single safe media path segment");
+			}
+			return segment(value);
+		}
+		const parent = flat ? root : root.join(name(domain)).join("Image");
+		return parent.join(name(tree));
+	}
 	static cloudFor(directory: RaiPath) {
 		const target = physical(directory.fullPath);
 		return Object.keys(this.Config.Cloud ?? {}).map((provider) => ({

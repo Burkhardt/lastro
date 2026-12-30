@@ -106,6 +106,10 @@ Skip the operation when its test role is absent. Never substitute a live drive.
 
 [RAIkeep](https://github.com/Burkhardt/RAIkeep) · [Cava](https://github.com/Burkhardt/cava-json) · [Bitola](https://github.com/Burkhardt/bitola) · [Report an issue](https://github.com/Burkhardt/lastro/issues) · [Apache 2.0](https://github.com/Burkhardt/lastro/blob/main/LICENSE)
 
+### Resolve a media tree
+
+Use `Os.mediaTreeRoot(provider, tree, domain)` from `@raikeep/lastro` for the same RaiPath as iorg. For a configured media role, the tree sits directly below the cloud root and the domain can be omitted. Data providers require a domain and resolve to `<cloudRoot>/<domain>/Image/<tree>`. This helper only computes a path.
+
 ## Shared terminal output
 
 Cava and Bitola both use the same renderer. It measures labels before
