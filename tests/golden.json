@@ -1,4 +1,5 @@
 {
+ "invalidRenditions":[["../Concert","mp4"],["a/b","mp4"],["Concert","../mp4"],["Concert","m/p4"],["a\\b","jpg"],["a.b","jpg"],["a b","jpg"],["Concert","mp4.jpg"]],
  "cloudTrees":[
   ["LiveMediaCloud","Studio","Vanguard","Vanguard"],
   ["TestMediaCloud","Studio","Vanguard","Vanguard"],

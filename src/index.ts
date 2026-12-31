@@ -245,6 +245,9 @@ export class ImageTreeFile extends ImageFile implements IPathConvention {
 	constructor(readonly tree: ItemTreePath, file: string | { rendering: string; ext: string; imageNumber: number },
 		convention: Naming = "Structured") {
 		const itemId = tree.storageItemId;
+		if (typeof file !== "string" && /[^\p{L}\p{Nd}_-]/u.test(file.rendering.normalize("NFC"))) {
+			throw new TypeError("Invalid ItemTree rendering name");
+		}
 		const filename = typeof file === "string" ? file
 			: composeName(itemId, file.imageNumber, file.rendering, file.ext);
 		const fields = typeof file === "string"

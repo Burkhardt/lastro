@@ -15,6 +15,14 @@ test("native ItemTree fixtures", () => {
 	assert.equal(auditIdentity("Show_201").ambiguous, true);
 	assert.equal(auditIdentity("Show_201", "Show_201").candidates[0].subdir, "Show_201");
 });
+test("explicit image homes reject invalid rendering and extension tokens", () => {
+	const home = new ItemTreePath(new RaiPath(tmpdir()), "RBVista26_201");
+	for (const [rendering, ext] of cases.invalidRenditions) {
+		assert.throws(() => ImageTreeFile.rendition(home, rendering, ext));
+	}
+	assert.equal(ImageTreeFile.rendition(home, "Cafe\u0301_1-A", "jpg").filename, "RBVista26_201_Café_1-A.jpg");
+});
+
 test("configured roles are read without changes", () => {
 	const c = Os.Config;
 	for (const role of ["TestDataCloud", "LiveMediaCloud", "TestMediaCloud"]) {
