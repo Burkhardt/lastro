@@ -17,10 +17,10 @@ The public preview is available with `npm install @raikeep/lastro@bootstrap`.
 Use Node.js 22.14 or newer. Once the coordinated release is available, install it with
 
 ```sh
-npm install @raikeep/lastro@5.2.0
+npm install @raikeep/lastro@5.2.2
 ```
 
-Deno can import `npm:@raikeep/lastro@5.2.0`. For the preview use
+Deno can import `npm:@raikeep/lastro@5.2.2`. For the preview use
 `npm:@raikeep/lastro@0.0.0-bootstrap.0`.
 
 ## Browser naming
